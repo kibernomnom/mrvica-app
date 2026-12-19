@@ -8,7 +8,8 @@ advance payment, so fake orders cost the shop one message, not a cake.
 ## Stack
 - `static/index.html` — self-contained page (no build step). Falls back to demo mode when `/api/config` is unavailable.
 - `app/` — FastAPI, aiosqlite, httpx, Pillow.
-- `catalog.json` — cakes and prices per kg; single source of truth for page and server.
+- `catalog.json` — cakes and prices per kg (`n_en`/`d_en` = English texts); single source of truth for page and server.
+- Serbian/English toggle (SR/EN) in the header; choice is remembered in localStorage, default follows the browser language. Dictionary lives in `static/index.html` (`I18N`); the order message sent to the owner stays Serbian.
 
 ## Security
 - Cloudflare Turnstile on submit, verified server-side.

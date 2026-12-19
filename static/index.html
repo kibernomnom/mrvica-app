@@ -89,6 +89,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:#fbeee8;font:400 22px Gloock,serif;display:block;margin-bottom:6px}
 .demo{font-size:12px;color:var(--mute);margin-top:10px}
 @media(max-width:860px){.hero,.order{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:300px;order:-1}.sum{position:static}}
+.lang{display:inline-flex;border:1px solid currentColor;border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;min-width:44px;min-height:36px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;letter-spacing:.04em;opacity:.8}
+.lang button[aria-pressed="true"]{background:var(--rasp);color:#fff;opacity:1}
+.lang button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 @media(max-width:560px){form{grid-template-columns:minmax(0,1fr);padding:20px}nav .links{display:none}}
 @media(prefers-reduced-motion:no-preference){.cake{transition:border-color .15s,box-shadow .15s}}
 </style>
@@ -98,17 +102,18 @@ footer b{color:#fbeee8;font:400 22px Gloock,serif;display:block;margin-bottom:6p
  <div class="wrap">
   <nav>
    <a class="logo" href="#top">Mrvica<span>.</span></a>
-   <div class="links"><a href="#torte">Torte</a><a href="#kako">Kako poručiti</a><a href="#poruci">Porudžbina</a></div>
-   <a class="btn" href="#poruci">Poruči tortu</a>
+   <div class="links"><a href="#torte" data-i18n="nav.cakes">Torte</a><a href="#kako" data-i18n="nav.how">Kako poručiti</a><a href="#poruci" data-i18n="nav.order">Porudžbina</a></div>
+   <div class="lang" role="group" aria-label="Jezik / Language"><button type="button" data-lang="sr" aria-pressed="true">SR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+   <a class="btn" href="#poruci" data-i18n="nav.cta">Poruči tortu</a>
   </nav>
   <div class="hero" id="top">
    <div>
-    <h1>Torte po porudžbini, za vaš dan</h1>
-    <p>Izaberite tortu, datum i natpis. Pošaljite porudžbinu za jedan minut, a mi vam javljamo potvrdu u Viberu.</p>
-    <div class="cta"><a class="btn" href="#poruci">Poruči online</a><a class="btn ghost" href="#torte">Pogledaj torte</a></div>
-    <div class="facts"><div><b>48 h</b>najkraći rok</div><div><b>1–5 kg</b>po želji</div><div><b>30%</b>avans potvrđuje porudžbinu</div></div>
+    <h1 data-i18n="hero.h1">Torte po porudžbini, za vaš dan</h1>
+    <p data-i18n="hero.p">Izaberite tortu, datum i natpis. Pošaljite porudžbinu za jedan minut, a mi vam javljamo potvrdu u Viberu.</p>
+    <div class="cta"><a class="btn" href="#poruci" data-i18n="hero.cta1">Poruči online</a><a class="btn ghost" href="#torte" data-i18n="hero.cta2">Pogledaj torte</a></div>
+    <div class="facts"><div><b>48 h</b><span data-i18n="fact.1">najkraći rok</span></div><div><b>1–5 kg</b><span data-i18n="fact.2">po želji</span></div><div><b>30%</b><span data-i18n="fact.3">avans potvrđuje porudžbinu</span></div></div>
    </div>
-   <svg viewBox="0 0 520 440" role="img" aria-label="Ilustracija torte sa malinama i svećicama">
+   <svg viewBox="0 0 520 440" role="img" aria-label="Ilustracija torte sa malinama i svećicama" data-i18n-attr="aria-label:hero.art">
     <defs><clipPath id="c1"><rect x="96" y="200" width="328" height="120"/></clipPath><clipPath id="c2"><rect x="126" y="100" width="268" height="120"/></clipPath></defs>
     <ellipse cx="260" cy="400" rx="220" ry="26" fill="#2a110d"/>
     <rect x="70" y="372" width="380" height="20" rx="10" fill="#d9c4bc"/>
@@ -134,109 +139,109 @@ footer b{color:#fbeee8;font:400 22px Gloock,serif;display:block;margin-bottom:6p
 
 <section id="torte">
  <div class="wrap">
-  <div class="sec-h"><h2>Naše torte</h2><p>Kliknite na tortu i ona se odmah upisuje u porudžbinu. Cena je po kilogramu.</p></div>
+  <div class="sec-h"><h2 data-i18n="cakes.h">Naše torte</h2><p data-i18n="cakes.p">Kliknite na tortu i ona se odmah upisuje u porudžbinu. Cena je po kilogramu.</p></div>
   <div class="grid" id="cakes"></div>
-  <p class="demo">Demo: izmišljena poslastičarnica, torte i cene su primer.</p>
+  <p class="demo" data-i18n="cakes.demo">Demo: izmišljena poslastičarnica, torte i cene su primer.</p>
  </div>
 </section>
 
 <section class="steps" id="kako">
  <div class="wrap">
-  <div class="sec-h"><h2>Kako poručiti</h2></div>
+  <div class="sec-h"><h2 data-i18n="how.h">Kako poručiti</h2></div>
   <ol>
-   <li><b>Popunite formu</b><span>Torta, datum, težina, natpis i slika primera ako je imate.</span></li>
-   <li><b>Dobijate potvrdu</b><span>Javljamo se u Viberu u roku od sat vremena sa detaljima za avans.</span></li>
-   <li><b>Uplatite avans</b><span>30% unapred i torta je vaša. Ostatak plaćate pri preuzimanju.</span></li>
+   <li><b data-i18n="how.1b">Popunite formu</b><span data-i18n="how.1s">Torta, datum, težina, natpis i slika primera ako je imate.</span></li>
+   <li><b data-i18n="how.2b">Dobijate potvrdu</b><span data-i18n="how.2s">Javljamo se u Viberu u roku od sat vremena sa detaljima za avans.</span></li>
+   <li><b data-i18n="how.3b">Uplatite avans</b><span data-i18n="how.3s">30% unapred i torta je vaša. Ostatak plaćate pri preuzimanju.</span></li>
   </ol>
  </div>
 </section>
 
 <section id="poruci">
  <div class="wrap">
-  <div class="sec-h"><h2>Porudžbina</h2><p>Polja sa zvezdicom su obavezna. Najkraći rok je 48 sati.</p></div>
+  <div class="sec-h"><h2 data-i18n="ord.h">Porudžbina</h2><p data-i18n="ord.p">Polja sa zvezdicom su obavezna. Najkraći rok je 48 sati.</p></div>
   <div class="order">
    <div>
     <form id="f" novalidate>
      <div class="full">
-      <label for="cake">Torta *</label>
+      <label for="cake" data-i18n="f.cake">Torta *</label>
       <select id="cake" name="cake" required></select>
      </div>
      <div>
-      <label for="date">Datum preuzimanja *</label>
+      <label for="date" data-i18n="f.date">Datum preuzimanja *</label>
       <input id="date" name="date" type="date" required>
       <div class="err" id="e-date"></div>
      </div>
      <div>
-      <label for="time">Vreme *</label>
+      <label for="time" data-i18n="f.time">Vreme *</label>
       <select id="time" name="time"></select>
      </div>
      <div class="full">
-      <label for="kg">Težina: <span id="kgv">2</span> kg</label>
+      <label for="kg"><span data-i18n="f.kg">Težina:</span> <span id="kgv">2</span> kg</label>
       <input id="kg" name="kg" type="range" min="1" max="5" step="0.5" value="2">
       <div class="hint" id="kgh">Oko 16–20 parčića</div>
      </div>
      <div class="full">
-      <label for="text">Natpis na torti</label>
-      <input id="text" name="text" maxlength="40" placeholder="Srećan rođendan, Mila!">
-      <div class="hint"><span id="tc">0</span>/40 znakova</div>
+      <label for="text" data-i18n="f.text">Natpis na torti</label>
+      <input id="text" name="text" maxlength="40" placeholder="Srećan rođendan, Mila!" data-i18n-attr="placeholder:f.text.ph">
+      <div class="hint"><span id="tc">0</span>/40 <span data-i18n="f.chars">znakova</span></div>
      </div>
      <div class="full">
-      <label for="photo">Slika primera</label>
-      <div class="drop"><img id="prev" alt="Pregled slike"><input id="photo" name="photo" type="file" accept="image/*"></div>
-      <div class="hint">JPG ili PNG, do 5 MB. Nije obavezno.</div>
+      <label for="photo" data-i18n="f.photo">Slika primera</label>
+      <div class="drop"><img id="prev" alt="Pregled slike" data-i18n-attr="alt:f.prev"><input id="photo" name="photo" type="file" accept="image/*"></div>
+      <div class="hint" data-i18n="f.photo.h">JPG ili PNG, do 5 MB. Nije obavezno.</div>
       <div class="err" id="e-photo"></div>
      </div>
      <div class="full">
-      <span style="display:block;font-weight:600;font-size:14px;margin-bottom:6px">Preuzimanje *</span>
+      <span style="display:block;font-weight:600;font-size:14px;margin-bottom:6px" data-i18n="f.del">Preuzimanje *</span>
       <div class="seg">
-       <label><input type="radio" name="del" id="d-pick" value="pick" checked>Lično u radnji</label>
-       <label><input type="radio" name="del" id="d-ship" value="ship">Dostava (+<span id="fee">500</span> RSD)</label>
+       <label><input type="radio" name="del" id="d-pick" value="pick" checked><span data-i18n="f.pick">Lično u radnji</span></label>
+       <label><input type="radio" name="del" id="d-ship" value="ship"><span data-i18n="f.ship">Dostava</span> (+<span id="fee">500</span> RSD)</label>
       </div>
      </div>
      <div class="full" id="addr-w" hidden>
-      <label for="addr">Adresa dostave *</label>
-      <input id="addr" name="addr" autocomplete="street-address" placeholder="Ulica i broj, sprat, stan">
+      <label for="addr" data-i18n="f.addr">Adresa dostave *</label>
+      <input id="addr" name="addr" autocomplete="street-address" placeholder="Ulica i broj, sprat, stan" data-i18n-attr="placeholder:f.addr.ph">
       <div class="err" id="e-addr"></div>
      </div>
      <div>
-      <label for="name">Ime i prezime *</label>
+      <label for="name" data-i18n="f.name">Ime i prezime *</label>
       <input id="name" name="name" autocomplete="name" required>
       <div class="err" id="e-name"></div>
      </div>
      <div>
-      <label for="phone">Telefon (Viber) *</label>
+      <label for="phone" data-i18n="f.phone">Telefon (Viber) *</label>
       <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="06x xxx xxxx" required>
       <div class="err" id="e-phone"></div>
      </div>
      <div class="full">
-      <label for="note">Napomena</label>
-      <textarea id="note" name="note" placeholder="Alergije, boje, tema rođendana…"></textarea>
+      <label for="note" data-i18n="f.note">Napomena</label>
+      <textarea id="note" name="note" placeholder="Alergije, boje, tema rođendana…" data-i18n-attr="placeholder:f.note.ph"></textarea>
      </div>
      <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
      <div class="full" id="ts"></div>
      <div class="full err" id="e-form" role="alert"></div>
-     <div class="full"><button class="btn" type="submit" id="send" style="width:100%">Pošalji porudžbinu</button></div>
+     <div class="full"><button class="btn" type="submit" id="send" style="width:100%" data-i18n="f.send">Pošalji porudžbinu</button></div>
     </form>
     <div class="result" id="res" aria-live="polite">
-     <h3>Porudžbina je primljena</h3>
-     <p style="margin:0;color:var(--mute)">Broj porudžbine <b id="rno"></b>. Potvrdu i podatke za avans šaljemo u Viber na vaš broj. Ovako izgleda poruka koju poslastičar dobija:</p>
-     <div class="msg-h"><i></i>Viber · Mrvica porudžbine</div>
+     <h3 data-i18n="res.h">Porudžbina je primljena</h3>
+     <p style="margin:0;color:var(--mute)"><span data-i18n="res.no">Broj porudžbine</span> <b id="rno"></b>. <span data-i18n="res.p">Potvrdu i podatke za avans šaljemo u Viber na vaš broj. Ovako izgleda poruka koju poslastičar dobija:</span></p>
+     <div class="msg-h"><i></i><span data-i18n="res.viber">Viber · Mrvica porudžbine</span></div>
      <div class="msg" id="rmsg"></div>
-     <div class="row"><button class="btn" type="button" id="copy">Kopiraj poruku</button><button class="btn ghost" type="button" id="again" style="color:var(--ink)">Nova porudžbina</button></div>
+     <div class="row"><button class="btn" type="button" id="copy" data-i18n="res.copy">Kopiraj poruku</button><button class="btn ghost" type="button" id="again" style="color:var(--ink)" data-i18n="res.again">Nova porudžbina</button></div>
     </div>
    </div>
    <aside class="sum">
-    <h3>Vaša torta</h3>
+    <h3 data-i18n="sum.h">Vaša torta</h3>
     <dl>
-     <dt>Torta</dt><dd id="s-cake">—</dd>
-     <dt>Težina</dt><dd id="s-kg">—</dd>
-     <dt>Datum</dt><dd id="s-date">—</dd>
-     <dt>Natpis</dt><dd id="s-text">—</dd>
-     <dt>Preuzimanje</dt><dd id="s-del">—</dd>
+     <dt data-i18n="sum.cake">Torta</dt><dd id="s-cake">—</dd>
+     <dt data-i18n="sum.kg">Težina</dt><dd id="s-kg">—</dd>
+     <dt data-i18n="sum.date">Datum</dt><dd id="s-date">—</dd>
+     <dt data-i18n="sum.text">Natpis</dt><dd id="s-text">—</dd>
+     <dt data-i18n="sum.del">Preuzimanje</dt><dd id="s-del">—</dd>
     </dl>
-    <div class="total"><span>Ukupno</span><b id="s-tot">0 RSD</b></div>
-    <div class="adv">Avans 30%: <span id="s-adv">0 RSD</span></div>
-    <div class="sec">Zaštita od spama i lažnih porudžbina: porudžbina važi tek posle avansa.</div>
+    <div class="total"><span data-i18n="sum.total">Ukupno</span><b id="s-tot">0 RSD</b></div>
+    <div class="adv"><span data-i18n="sum.adv">Avans 30%:</span> <span id="s-adv">0 RSD</span></div>
+    <div class="sec" data-i18n="sum.sec">Zaštita od spama i lažnih porudžbina: porudžbina važi tek posle avansa.</div>
    </aside>
   </div>
  </div>
@@ -244,9 +249,9 @@ footer b{color:#fbeee8;font:400 22px Gloock,serif;display:block;margin-bottom:6p
 
 <footer>
  <div class="wrap">
-  <div><b>Mrvica.</b>Poslastičarnica · Beograd</div>
-  <div>Radno vreme: svaki dan 9–20 h</div>
-  <div>Demo stranica, izmišljeni podaci</div>
+  <div><b>Mrvica.</b><span data-i18n="foot.loc">Poslastičarnica · Beograd</span></div>
+  <div data-i18n="foot.hours">Radno vreme: svaki dan 9–20 h</div>
+  <div data-i18n="foot.demo">Demo stranica, izmišljeni podaci</div>
  </div>
 </footer>
 
@@ -265,10 +270,21 @@ const fmt=n=>n.toLocaleString("sr-RS")+" RSD";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const art=c=>`<svg viewBox="0 0 220 150" aria-hidden="true"><rect width="220" height="150" fill="${c[1]}" opacity=".25"/><ellipse cx="110" cy="128" rx="80" ry="10" fill="#000" opacity=".15"/><rect x="40" y="62" width="140" height="64" rx="8" fill="${c[0]}"/><rect x="40" y="88" width="140" height="8" fill="${c[1]}"/><path d="M36 62c12 0 12 14 24 14s12-14 24-14 12 16 24 16 12-16 24-16 12 14 24 14 12-14 24-14 8 14 12 14v-10H36z" fill="${c[2]}"/><circle cx="80" cy="54" r="7" fill="${c[1]}"/><circle cx="110" cy="50" r="7" fill="${c[1]}"/><circle cx="140" cy="54" r="7" fill="${c[1]}"/></svg>`;
 
+const I18N={"sr": {"title": "Mrvica — torte po porudžbini","nav.cakes": "Torte","nav.how": "Kako poručiti","nav.order": "Porudžbina","nav.cta": "Poruči tortu","hero.h1": "Torte po porudžbini, za vaš dan","hero.p": "Izaberite tortu, datum i natpis. Pošaljite porudžbinu za jedan minut, a mi vam javljamo potvrdu u Viberu.","hero.cta1": "Poruči online","hero.cta2": "Pogledaj torte","fact.1": "najkraći rok","fact.2": "po želji","fact.3": "avans potvrđuje porudžbinu","hero.art": "Ilustracija torte sa malinama i svećicama","cakes.h": "Naše torte","cakes.p": "Kliknite na tortu i ona se odmah upisuje u porudžbinu. Cena je po kilogramu.","cakes.demo": "Demo: izmišljena poslastičarnica, torte i cene su primer.","how.h": "Kako poručiti","how.1b": "Popunite formu","how.1s": "Torta, datum, težina, natpis i slika primera ako je imate.","how.2b": "Dobijate potvrdu","how.2s": "Javljamo se u Viberu u roku od sat vremena sa detaljima za avans.","how.3b": "Uplatite avans","how.3s": "30% unapred i torta je vaša. Ostatak plaćate pri preuzimanju.","ord.h": "Porudžbina","ord.p": "Polja sa zvezdicom su obavezna. Najkraći rok je 48 sati.","f.cake": "Torta *","f.date": "Datum preuzimanja *","f.time": "Vreme *","f.kg": "Težina:","f.text": "Natpis na torti","f.text.ph": "Srećan rođendan, Mila!","f.chars": "znakova","f.photo": "Slika primera","f.prev": "Pregled slike","f.photo.h": "JPG ili PNG, do 5 MB. Nije obavezno.","f.del": "Preuzimanje *","f.pick": "Lično u radnji","f.ship": "Dostava","f.addr": "Adresa dostave *","f.addr.ph": "Ulica i broj, sprat, stan","f.name": "Ime i prezime *","f.phone": "Telefon (Viber) *","f.note": "Napomena","f.note.ph": "Alergije, boje, tema rođendana…","f.send": "Pošalji porudžbinu","f.sending": "Šaljem…","res.h": "Porudžbina je primljena","res.no": "Broj porudžbine","res.p": "Potvrdu i podatke za avans šaljemo u Viber na vaš broj. Ovako izgleda poruka koju poslastičar dobija:","res.viber": "Viber · Mrvica porudžbine","res.copy": "Kopiraj poruku","res.copied": "Kopirano","res.nocopy": "Kopiranje nije dozvoljeno","res.again": "Nova porudžbina","sum.h": "Vaša torta","sum.cake": "Torta","sum.kg": "Težina","sum.date": "Datum","sum.text": "Natpis","sum.del": "Preuzimanje","sum.total": "Ukupno","sum.adv": "Avans 30%:","sum.sec": "Zaštita od spama i lažnih porudžbina: porudžbina važi tek posle avansa.","sum.ship": "Dostava","sum.pick": "Lično","sum.at": "u","foot.hours": "Radno vreme: svaki dan 9–20 h","foot.demo": "Demo stranica, izmišljeni podaci","foot.loc": "Poslastičarnica · Beograd","per.kg": "/ kg","pieces": "Oko {a}–{b} parčića","e.date.req": "Izaberite datum.","e.date.range": "Najkraći rok je 48 sati, najduži 90 dana.","e.name": "Unesite ime.","e.phone": "Unesite mobilni broj, npr. 064 123 4567.","e.addr": "Unesite adresu dostave.","e.photo": "Slika mora biti JPG ili PNG do 5 MB.","e.server": "Greška na serveru. Pokušajte ponovo ili nas pozovite.","e.net": "Nema veze sa serverom. Proverite internet i pokušajte ponovo.", "e.cake": "Izaberite tortu.", "e.kg": "Neispravna težina.", "e.time": "Neispravno vreme.", "e.429": "Previše porudžbina. Pokušajte kasnije.", "e.403": "Provera nije uspela. Osvežite stranicu i pokušajte ponovo."},"en": {"title": "Mrvica — custom cakes to order","nav.cakes": "Cakes","nav.how": "How to order","nav.order": "Order","nav.cta": "Order a cake","hero.h1": "Custom cakes for your special day","hero.p": "Pick a cake, a date and an inscription. Send your order in a minute and we'll confirm it on Viber.","hero.cta1": "Order online","hero.cta2": "See the cakes","fact.1": "minimum notice","fact.2": "as you like","fact.3": "advance secures the order","hero.art": "Illustration of a cake with raspberries and candles","cakes.h": "Our cakes","cakes.p": "Click a cake and it goes straight into your order. Prices are per kilogram.","cakes.demo": "Demo: a fictional bakery, cakes and prices are examples.","how.h": "How to order","how.1b": "Fill in the form","how.1s": "Cake, date, weight, inscription and a reference photo if you have one.","how.2b": "Get a confirmation","how.2s": "We reach out on Viber within an hour with the advance payment details.","how.3b": "Pay the advance","how.3s": "30% upfront and the cake is yours. The rest is paid at pickup.","ord.h": "Order","ord.p": "Fields marked with an asterisk are required. Minimum notice is 48 hours.","f.cake": "Cake *","f.date": "Pickup date *","f.time": "Time *","f.kg": "Weight:","f.text": "Inscription on the cake","f.text.ph": "Happy birthday, Mila!","f.chars": "characters","f.photo": "Reference photo","f.prev": "Photo preview","f.photo.h": "JPG or PNG, up to 5 MB. Optional.","f.del": "Pickup *","f.pick": "Pickup at the shop","f.ship": "Delivery","f.addr": "Delivery address *","f.addr.ph": "Street and number, floor, apartment","f.name": "Full name *","f.phone": "Phone (Viber) *","f.note": "Notes","f.note.ph": "Allergies, colors, birthday theme…","f.send": "Send order","f.sending": "Sending…","res.h": "Order received","res.no": "Order number","res.p": "We'll send the confirmation and advance payment details to your number on Viber. This is the message the baker receives (in Serbian):","res.viber": "Viber · Mrvica orders","res.copy": "Copy message","res.copied": "Copied","res.nocopy": "Copying not allowed","res.again": "New order","sum.h": "Your cake","sum.cake": "Cake","sum.kg": "Weight","sum.date": "Date","sum.text": "Inscription","sum.del": "Pickup","sum.total": "Total","sum.adv": "Advance 30%:","sum.sec": "Protection against spam and fake orders: an order is binding only after the advance payment.","sum.ship": "Delivery","sum.pick": "Pickup","sum.at": "at","foot.hours": "Opening hours: every day 9–20","foot.demo": "Demo page, fictional data","foot.loc": "Bakery · Belgrade","per.kg": "/ kg","pieces": "About {a}–{b} slices","e.date.req": "Choose a date.","e.date.range": "Minimum notice is 48 hours, maximum 90 days.","e.name": "Enter your name.","e.phone": "Enter a mobile number, e.g. 064 123 4567.","e.addr": "Enter the delivery address.","e.photo": "The photo must be a JPG or PNG up to 5 MB.","e.server": "Server error. Please try again or call us.","e.net": "No connection to the server. Check your internet and try again.","e.cake": "Choose a cake.","e.kg": "Invalid weight.","e.time": "Invalid time.","e.429": "Too many orders. Please try again later.","e.403": "Verification failed. Refresh the page and try again."}};
+let lang="sr";
+try{const s=localStorage.getItem("lang");lang=s==="en"||s==="sr"?s:(/^en\b/i.test(navigator.language||"")?"en":"sr")}catch{}
+const T=(k,v={})=>String(I18N[lang][k]??I18N.sr[k]??k).replace(/\{(\w+)\}/g,(_,n)=>v[n]);
+const cn=k=>(lang==="en"&&k.n_en)||k.n,cd=k=>(lang==="en"&&k.d_en)||k.d;
+function applyLang(){
+ document.documentElement.lang=lang==="en"?"en":"sr-Latn";document.title=T("title");
+ document.querySelectorAll("[data-i18n]").forEach(e=>{e.textContent=T(e.dataset.i18n)});
+ document.querySelectorAll("[data-i18n-attr]").forEach(e=>{const[a,k]=e.dataset.i18nAttr.split(":");e.setAttribute(a,T(k))});
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+}
 const cfg={fee:500,adv:.3,lead:2,ahead:90,open:9,close:19,api:false,sitekey:""};
 function render(){
-$("cakes").innerHTML=cakes.map(k=>`<button type="button" class="cake" data-id="${esc(k.id)}" aria-pressed="false">${art(k.c.map(x=>/^#[0-9a-f]{3,8}$/i.test(x)?x:"#ccc"))}<h3>${esc(k.n)}</h3><p>${esc(k.d)}</p><div class="pr">${fmt(k.p)} / kg</div></button>`).join("");
-$("cake").innerHTML=cakes.map(k=>`<option value="${esc(k.id)}">${esc(k.n)} — ${fmt(k.p)}/kg</option>`).join("");
+$("cakes").innerHTML=cakes.map(k=>`<button type="button" class="cake" data-id="${esc(k.id)}" aria-pressed="false">${art(k.c.map(x=>/^#[0-9a-f]{3,8}$/i.test(x)?x:"#ccc"))}<h3>${esc(cn(k))}</h3><p>${esc(cd(k))}</p><div class="pr">${fmt(k.p)} ${T("per.kg")}</div></button>`).join("");
+$("cake").innerHTML=cakes.map(k=>`<option value="${esc(k.id)}">${esc(cn(k))} — ${fmt(k.p)}/kg</option>`).join("");
 $("time").innerHTML=Array.from({length:cfg.close-cfg.open+1},(_,i)=>`<option>${pad(cfg.open+i)}:00</option>`).join("");
 const minD=new Date();minD.setDate(minD.getDate()+cfg.lead);
 const maxD=new Date();maxD.setDate(maxD.getDate()+cfg.ahead);
@@ -286,14 +302,14 @@ function sync(){
  const k=cur(),kg=+$("kg").value;
  document.querySelectorAll(".cake").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===k.id));
  $("kgv").textContent=String(kg).replace(".",",");
- $("kgh").textContent=`Oko ${Math.round(kg*8)}–${Math.round(kg*10)} parčića`;
+ $("kgh").textContent=T("pieces",{a:Math.round(kg*8),b:Math.round(kg*10)});
  $("tc").textContent=$("text").value.length;
  $("addr-w").hidden=!ship();
- $("s-cake").textContent=k.n;
+ $("s-cake").textContent=cn(k);
  $("s-kg").textContent=String(kg).replace(".",",")+" kg";
- $("s-date").textContent=$("date").value?human($("date").value)+" u "+$("time").value:"—";
+ $("s-date").textContent=$("date").value?human($("date").value)+" "+T("sum.at")+" "+$("time").value:"—";
  $("s-text").textContent=$("text").value.trim()||"—";
- $("s-del").textContent=ship()?"Dostava":"Lično";
+ $("s-del").textContent=ship()?T("sum.ship"):T("sum.pick");
  $("s-tot").textContent=fmt(total());
  $("s-adv").textContent=fmt(Math.ceil(total()*cfg.adv/10)*10);
 }
@@ -304,7 +320,7 @@ $("f").addEventListener("input",sync);$("f").addEventListener("change",sync);
 $("photo").addEventListener("change",()=>{
  const f=$("photo").files[0],img=$("prev");$("e-photo").textContent="";
  if(!f){img.style.display="none";return}
- if(!/^image\//.test(f.type)||f.size>5*1024*1024){$("e-photo").textContent="Slika mora biti JPG ili PNG do 5 MB.";$("photo").value="";img.style.display="none";return}
+ if(!/^image\//.test(f.type)||f.size>5*1024*1024){$("e-photo").textContent=T("e.photo");$("photo").value="";img.style.display="none";return}
  img.src=URL.createObjectURL(f);img.style.display="block";
 });
 
@@ -312,11 +328,11 @@ const setErr=(id,m)=>{$("e-"+id).textContent=m;return !m};
 function validate(){
  let ok=true;
  const d=$("date").value;
- ok&=setErr("date",!d?"Izaberite datum.":(d<$("date").min||d>$("date").max)?"Najkraći rok je 48 sati, najduži 90 dana.":"");
- ok&=setErr("name",$("name").value.trim().length<2?"Unesite ime.":"");
+ ok&=setErr("date",!d?T("e.date.req"):(d<$("date").min||d>$("date").max)?T("e.date.range"):"");
+ ok&=setErr("name",$("name").value.trim().length<2?T("e.name"):"");
  const ph=$("phone").value.replace(/[\s\-\/()]/g,"");
- ok&=setErr("phone",/^(\+381|0)6\d{7,8}$/.test(ph)?"":"Unesite mobilni broj, npr. 064 123 4567.");
- ok&=setErr("addr",ship()&&$("addr").value.trim().length<5?"Unesite adresu dostave.":"");
+ ok&=setErr("phone",/^(\+381|0)6\d{7,8}$/.test(ph)?"":T("e.phone"));
+ ok&=setErr("addr",ship()&&$("addr").value.trim().length<5?T("e.addr"):"");
  return !!ok;
 }
 
@@ -340,15 +356,17 @@ function demoMessage(no){
   `Status: čeka avans`
  ].filter(Boolean).join("\n");
 }
+const SRV_KEYS={cake:"e.cake",kg:"e.kg",time:"e.time",name:"e.name",phone:"e.phone",addr:"e.addr",photo:"e.photo",date:"e.date.range","429":"e.429","403":"e.403"};
+const srv=(k,m)=>lang==="sr"||!SRV_KEYS[k]?m:T(SRV_KEYS[k]);
 async function send(){
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
  try{
   const r=await fetch("/api/order",{method:"POST",body:new FormData($("f")),signal:ctl.signal});
   const j=await r.json().catch(()=>({}));
   if(r.ok&&j.ok)return showResult(j.no,j.message);
-  if(r.status===422&&j.errors){for(const[k,m]of Object.entries(j.errors)){const e=$("e-"+k);(e||$("e-form")).textContent=m}return}
-  $("e-form").textContent=j.error||"Greška na serveru. Pokušajte ponovo ili nas pozovite.";
- }catch{$("e-form").textContent="Nema veze sa serverom. Proverite internet i pokušajte ponovo."}
+  if(r.status===422&&j.errors){for(const[k,m]of Object.entries(j.errors)){const e=$("e-"+k);(e||$("e-form")).textContent=srv(k,m)}return}
+  $("e-form").textContent=srv(String(r.status),j.error)||T("e.server");
+ }catch{$("e-form").textContent=T("e.net")}
  finally{clearTimeout(tm);if(window.turnstile&&cfg.sitekey)turnstile.reset("#ts")}
 }
 $("f").addEventListener("submit",async e=>{
@@ -356,15 +374,22 @@ $("f").addEventListener("submit",async e=>{
  $("e-form").textContent="";
  if(!validate()){const f=document.querySelector("form .err:not(:empty)");f&&f.previousElementSibling?.focus();return}
  if(!cfg.api){const no="MR-"+Date.now().toString().slice(-6);return showResult(no,demoMessage(no))}
- busy=true;$("send").disabled=true;$("send").textContent="Šaljem…";
+ busy=true;$("send").disabled=true;$("send").textContent=T("f.sending");
  await send();
- busy=false;$("send").disabled=false;$("send").textContent="Pošalji porudžbinu";
+ busy=false;$("send").disabled=false;$("send").textContent=T("f.send");
 });
 
-$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(last);$("copy").textContent="Kopirano"}catch{$("copy").textContent="Kopiranje nije dozvoljeno"}setTimeout(()=>$("copy").textContent="Kopiraj poruku",1600)});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(last);$("copy").textContent=T("res.copied")}catch{$("copy").textContent=T("res.nocopy")}setTimeout(()=>$("copy").textContent=T("res.copy"),1600)});
 $("again").addEventListener("click",()=>{$("f").reset();$("prev").style.display="none";document.querySelectorAll(".err").forEach(x=>x.textContent="");$("res").classList.remove("on");$("f").hidden=false;sync();$("f").scrollIntoView({block:"start"})});
 
-render();sync();
+function setLang(l){
+ lang=l;try{localStorage.setItem("lang",l)}catch{}
+ const sel=$("cake").value;applyLang();render();$("cake").value=sel;sync();
+ if(window.turnstile&&cfg.sitekey)turnstile.reset("#ts");
+}
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button[data-lang]");if(b&&b.dataset.lang!==lang)setLang(b.dataset.lang)});
+
+applyLang();render();sync();
 (async()=>{
  try{
   const r=await fetch("/api/config",{headers:{Accept:"application/json"}});
@@ -373,9 +398,9 @@ render();sync();
   const sel=$("cake").value;
   cakes=c.cakes;Object.assign(cfg,{api:true,sitekey:c.sitekey||"",fee:c.deliveryFee,adv:c.advanceRatio,lead:c.minLeadDays,ahead:c.maxDaysAhead,open:c.openHour,close:c.closeHour});
   $("fee").textContent=cfg.fee;
-  render();if(cakes.some(k=>k.id===sel))$("cake").value=sel;sync();
+  applyLang();render();if(cakes.some(k=>k.id===sel))$("cake").value=sel;sync();
   document.querySelectorAll(".demo").forEach(x=>x.remove());
-  if(cfg.sitekey){const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit";sc.async=true;window.tsReady=()=>turnstile.render("#ts",{sitekey:cfg.sitekey,language:"sr"});document.head.appendChild(sc)}
+  if(cfg.sitekey){const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit";sc.async=true;window.tsReady=()=>turnstile.render("#ts",{sitekey:cfg.sitekey,language:lang==="en"?"en":"sr"});document.head.appendChild(sc)}
  }catch{}
 })();
 }
