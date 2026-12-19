@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mrvica — torte po porudžbini</title>
+<meta name="claude:search" content="Demo stranica za poručivanje torti za izmišljenu poslastičarnicu Mrvica. Kupac bira tortu, datum, težinu i natpis, prilaže sliku primera i šalje porudžbinu, a poslastičar dobija uređenu poruku. Tamno čokoladna stranica sa ilustrovanom tortom, katalogom i formom. Slično landing stranici sa formom za narudžbinu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8f5,#1c0f0c);--ink:light-dark(#2a1410,#fbeee8);--mute:light-dark(#6e544d,#c9aea6);
+--choc:#3a1a14;--choc2:#4a231b;--rasp:#e2335f;--pist:#9cc26a;--line:light-dark(#ecd9d2,#3e2620);--card:light-dark(#fff,#2a1712)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--choc);color:#fbeee8}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;flex-wrap:wrap}
+.logo{font-family:Gloock,serif;font-size:26px;text-decoration:none}
+.logo span{color:var(--rasp)}
+nav .links{display:flex;gap:20px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--rasp);color:#fff;font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;border:2px solid currentColor}
+:focus-visible{outline:3px solid var(--pist);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding:24px 0 56px}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero p{font-size:18px;max-width:34em;color:#e6cfc7;margin:18px 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero svg{width:100%;height:auto;max-height:460px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px;color:#e6cfc7;font-size:14px}
+.facts b{display:block;font:400 30px Gloock,serif;color:#fff}
+section{padding:64px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2{font-size:clamp(32px,4vw,44px)}
+.sec-h p{margin:0;color:var(--mute);max-width:32em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.cake{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.cake:hover,.cake[aria-pressed=true]{border-color:var(--rasp)}
+.cake[aria-pressed=true]{box-shadow:0 0 0 2px var(--rasp)}
+.cake svg{width:100%;height:150px;border-radius:14px}
+.cake h3{font-size:22px;margin-top:6px}
+.cake p{margin:0;color:var(--mute);font-size:14px}
+.cake .pr{font-weight:700;margin-top:auto;padding-top:6px}
+.steps{background:var(--choc2);color:#fbeee8}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.steps li b{display:block;font:400 22px Gloock,serif;margin-bottom:6px}
+.steps li span{color:#e6cfc7}
+.steps li::before{content:"";display:block;width:40px;height:40px;border-radius:50%;background:var(--rasp);margin-bottom:14px}
+.steps li:nth-child(2)::before{background:var(--pist)}.steps li:nth-child(3)::before{background:#f4b6c2}
+.order{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Figtree,sans-serif}
+textarea{min-height:90px;resize:vertical}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--rasp)}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.err{font-size:13px;color:var(--rasp);margin-top:4px;min-height:0}
+.err:empty{display:none}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn[disabled]{opacity:.6;cursor:wait}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;font-weight:500;cursor:pointer;margin:0}
+.seg input{width:auto;min-height:0;accent-color:var(--rasp)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:14px;display:flex;gap:14px;align-items:center}
+.drop img{width:72px;height:72px;object-fit:cover;border-radius:10px;display:none}
+.drop input{border:0;padding:0;min-height:0;background:none}
+.sum{position:sticky;top:20px;background:var(--choc);color:#fbeee8;border-radius:24px;padding:28px}
+.sum h3{font-size:28px;margin-bottom:16px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0 0 20px}
+.sum dt{color:#c9aea6}.sum dd{margin:0;text-align:right;font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #5e3a30;padding-top:16px}
+.total b{font:400 36px Gloock,serif}
+.adv{margin-top:8px;color:#f4b6c2;font-size:14px}
+.sec{margin-top:20px;font-size:13px;color:#c9aea6;display:flex;gap:8px;align-items:center}
+.sec::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--pist)}
+.result{display:none;margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.result.on{display:block}
+.result h3{font-size:26px;margin-bottom:8px}
+.msg{background:light-dark(#efe7fb,#2d2140);border-radius:16px 16px 16px 4px;padding:16px;white-space:pre-wrap;font-size:15px;margin:14px 0}
+.msg-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.msg-h i{width:22px;height:22px;border-radius:50%;background:#7360f2;display:inline-block}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+footer{background:var(--choc);color:#c9aea6;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fbeee8;font:400 22px Gloock,serif;display:block;margin-bottom:6px}
+.demo{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:860px){.hero,.order{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:300px;order:-1}.sum{position:static}}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr);padding:20px}nav .links{display:none}}
+@media(prefers-reduced-motion:no-preference){.cake{transition:border-color .15s,box-shadow .15s}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav>
+   <a class="logo" href="#top">Mrvica<span>.</span></a>
+   <div class="links"><a href="#torte">Torte</a><a href="#kako">Kako poručiti</a><a href="#poruci">Porudžbina</a></div>
+   <a class="btn" href="#poruci">Poruči tortu</a>
+  </nav>
+  <div class="hero" id="top">
+   <div>
+    <h1>Torte po porudžbini, za vaš dan</h1>
+    <p>Izaberite tortu, datum i natpis. Pošaljite porudžbinu za jedan minut, a mi vam javljamo potvrdu u Viberu.</p>
+    <div class="cta"><a class="btn" href="#poruci">Poruči online</a><a class="btn ghost" href="#torte">Pogledaj torte</a></div>
+    <div class="facts"><div><b>48 h</b>najkraći rok</div><div><b>1–5 kg</b>po želji</div><div><b>30%</b>avans potvrđuje porudžbinu</div></div>
+   </div>
+   <svg viewBox="0 0 520 440" role="img" aria-label="Ilustracija torte sa malinama i svećicama">
+    <defs><clipPath id="c1"><rect x="96" y="200" width="328" height="120"/></clipPath><clipPath id="c2"><rect x="126" y="100" width="268" height="120"/></clipPath></defs>
+    <ellipse cx="260" cy="400" rx="220" ry="26" fill="#2a110d"/>
+    <rect x="70" y="372" width="380" height="20" rx="10" fill="#d9c4bc"/>
+    <path d="M100 250h320v120a20 20 0 0 1-20 20H120a20 20 0 0 1-20-20z" fill="#5b2a1f"/>
+    <path d="M100 300h320v14H100z" fill="#f4b6c2"/>
+    <path d="M100 340h320v10H100z" fill="#7a3a2b"/>
+    <path d="M130 160h260v94H130z" fill="#6b3224"/>
+    <path d="M130 198h260v12H130z" fill="#f4b6c2"/>
+    <path clip-path="url(#c1)" d="M94 252c20 0 20 26 40 26s20-26 40-26 20 30 40 30 20-30 40-30 20 26 40 26 20-26 40-26 20 30 40 30 20-30 40-30 20 26 32 26v-18H94z" fill="#fbeee8"/>
+    <path clip-path="url(#c2)" d="M124 160c18 0 18 22 36 22s18-22 36-22 18 26 36 26 18-26 36-26 18 22 36 22 18-22 36-22 18 24 36 24 12-24 20-24v-14H124z" fill="#fbeee8"/>
+    <g fill="#e2335f">
+     <circle cx="170" cy="140" r="14"/><circle cx="230" cy="134" r="14"/><circle cx="290" cy="134" r="14"/><circle cx="350" cy="140" r="14"/>
+    </g>
+    <g fill="#9cc26a"><path d="M170 126l-6-10 12 4z"/><path d="M230 120l-6-10 12 4z"/><path d="M290 120l-6-10 12 4z"/><path d="M350 126l-6-10 12 4z"/></g>
+    <g fill="#fbeee8"><rect x="214" y="70" width="10" height="56" rx="3"/><rect x="254" y="58" width="10" height="68" rx="3"/><rect x="294" y="70" width="10" height="56" rx="3"/></g>
+    <g fill="#ffd166"><path d="M219 50c8 10 6 18 0 20-6-2-8-10 0-20z"/><path d="M259 38c8 10 6 18 0 20-6-2-8-10 0-20z"/><path d="M299 50c8 10 6 18 0 20-6-2-8-10 0-20z"/></g>
+    <g fill="#9cc26a" opacity=".9"><circle cx="440" cy="120" r="6"/><circle cx="70" cy="190" r="5"/><circle cx="470" cy="260" r="4"/></g>
+    <g fill="#e2335f" opacity=".8"><circle cx="60" cy="110" r="4"/><circle cx="455" cy="190" r="5"/></g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<section id="torte">
+ <div class="wrap">
+  <div class="sec-h"><h2>Naše torte</h2><p>Kliknite na tortu i ona se odmah upisuje u porudžbinu. Cena je po kilogramu.</p></div>
+  <div class="grid" id="cakes"></div>
+  <p class="demo">Demo: izmišljena poslastičarnica, torte i cene su primer.</p>
+ </div>
+</section>
+
+<section class="steps" id="kako">
+ <div class="wrap">
+  <div class="sec-h"><h2>Kako poručiti</h2></div>
+  <ol>
+   <li><b>Popunite formu</b><span>Torta, datum, težina, natpis i slika primera ako je imate.</span></li>
+   <li><b>Dobijate potvrdu</b><span>Javljamo se u Viberu u roku od sat vremena sa detaljima za avans.</span></li>
+   <li><b>Uplatite avans</b><span>30% unapred i torta je vaša. Ostatak plaćate pri preuzimanju.</span></li>
+  </ol>
+ </div>
+</section>
+
+<section id="poruci">
+ <div class="wrap">
+  <div class="sec-h"><h2>Porudžbina</h2><p>Polja sa zvezdicom su obavezna. Najkraći rok je 48 sati.</p></div>
+  <div class="order">
+   <div>
+    <form id="f" novalidate>
+     <div class="full">
+      <label for="cake">Torta *</label>
+      <select id="cake" name="cake" required></select>
+     </div>
+     <div>
+      <label for="date">Datum preuzimanja *</label>
+      <input id="date" name="date" type="date" required>
+      <div class="err" id="e-date"></div>
+     </div>
+     <div>
+      <label for="time">Vreme *</label>
+      <select id="time" name="time"></select>
+     </div>
+     <div class="full">
+      <label for="kg">Težina: <span id="kgv">2</span> kg</label>
+      <input id="kg" name="kg" type="range" min="1" max="5" step="0.5" value="2">
+      <div class="hint" id="kgh">Oko 16–20 parčića</div>
+     </div>
+     <div class="full">
+      <label for="text">Natpis na torti</label>
+      <input id="text" name="text" maxlength="40" placeholder="Srećan rođendan, Mila!">
+      <div class="hint"><span id="tc">0</span>/40 znakova</div>
+     </div>
+     <div class="full">
+      <label for="photo">Slika primera</label>
+      <div class="drop"><img id="prev" alt="Pregled slike"><input id="photo" name="photo" type="file" accept="image/*"></div>
+      <div class="hint">JPG ili PNG, do 5 MB. Nije obavezno.</div>
+      <div class="err" id="e-photo"></div>
+     </div>
+     <div class="full">
+      <span style="display:block;font-weight:600;font-size:14px;margin-bottom:6px">Preuzimanje *</span>
+      <div class="seg">
+       <label><input type="radio" name="del" id="d-pick" value="pick" checked>Lično u radnji</label>
+       <label><input type="radio" name="del" id="d-ship" value="ship">Dostava (+<span id="fee">500</span> RSD)</label>
+      </div>
+     </div>
+     <div class="full" id="addr-w" hidden>
+      <label for="addr">Adresa dostave *</label>
+      <input id="addr" name="addr" autocomplete="street-address" placeholder="Ulica i broj, sprat, stan">
+      <div class="err" id="e-addr"></div>
+     </div>
+     <div>
+      <label for="name">Ime i prezime *</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <div class="err" id="e-name"></div>
+     </div>
+     <div>
+      <label for="phone">Telefon (Viber) *</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="06x xxx xxxx" required>
+      <div class="err" id="e-phone"></div>
+     </div>
+     <div class="full">
+      <label for="note">Napomena</label>
+      <textarea id="note" name="note" placeholder="Alergije, boje, tema rođendana…"></textarea>
+     </div>
+     <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+     <div class="full" id="ts"></div>
+     <div class="full err" id="e-form" role="alert"></div>
+     <div class="full"><button class="btn" type="submit" id="send" style="width:100%">Pošalji porudžbinu</button></div>
+    </form>
+    <div class="result" id="res" aria-live="polite">
+     <h3>Porudžbina je primljena</h3>
+     <p style="margin:0;color:var(--mute)">Broj porudžbine <b id="rno"></b>. Potvrdu i podatke za avans šaljemo u Viber na vaš broj. Ovako izgleda poruka koju poslastičar dobija:</p>
+     <div class="msg-h"><i></i>Viber · Mrvica porudžbine</div>
+     <div class="msg" id="rmsg"></div>
+     <div class="row"><button class="btn" type="button" id="copy">Kopiraj poruku</button><button class="btn ghost" type="button" id="again" style="color:var(--ink)">Nova porudžbina</button></div>
+    </div>
+   </div>
+   <aside class="sum">
+    <h3>Vaša torta</h3>
+    <dl>
+     <dt>Torta</dt><dd id="s-cake">—</dd>
+     <dt>Težina</dt><dd id="s-kg">—</dd>
+     <dt>Datum</dt><dd id="s-date">—</dd>
+     <dt>Natpis</dt><dd id="s-text">—</dd>
+     <dt>Preuzimanje</dt><dd id="s-del">—</dd>
+    </dl>
+    <div class="total"><span>Ukupno</span><b id="s-tot">0 RSD</b></div>
+    <div class="adv">Avans 30%: <span id="s-adv">0 RSD</span></div>
+    <div class="sec">Zaštita od spama i lažnih porudžbina: porudžbina važi tek posle avansa.</div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><b>Mrvica.</b>Poslastičarnica · Beograd</div>
+  <div>Radno vreme: svaki dan 9–20 h</div>
+  <div>Demo stranica, izmišljeni podaci</div>
+ </div>
+</footer>
+
+<script>
+{
+let cakes=[
+ {id:"malina",n:"Čokolada i malina",d:"Tamni biskvit, ganaš, sveže maline",p:3600,c:["#5b2a1f","#e2335f","#fbeee8"]},
+ {id:"pistac",n:"Pistać",d:"Svetli biskvit, krem od pistaća, višnja",p:4200,c:["#c9b48a","#9cc26a","#fbeee8"]},
+ {id:"medovik",n:"Medovik",d:"Tanke medene kore, krem od pavlake",p:3200,c:["#b9773a","#f1d3a2","#fbeee8"]},
+ {id:"redvelvet",n:"Red velvet",d:"Kakao biskvit, krem sir, vanila",p:3800,c:["#a3192f","#fbeee8","#fbeee8"]},
+ {id:"plazma",n:"Plazma torta",d:"Plazma keks, lešnik, mlečna čokolada",p:3000,c:["#8a5a3c","#e6c79c","#4a231b"]},
+ {id:"vegan",n:"Veganska kokos",d:"Bez jaja i mleka, kokos, mango",p:4000,c:["#f2e6d0","#ffb347","#fbeee8"]}
+];
+const $=i=>document.getElementById(i);
+const fmt=n=>n.toLocaleString("sr-RS")+" RSD";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const art=c=>`<svg viewBox="0 0 220 150" aria-hidden="true"><rect width="220" height="150" fill="${c[1]}" opacity=".25"/><ellipse cx="110" cy="128" rx="80" ry="10" fill="#000" opacity=".15"/><rect x="40" y="62" width="140" height="64" rx="8" fill="${c[0]}"/><rect x="40" y="88" width="140" height="8" fill="${c[1]}"/><path d="M36 62c12 0 12 14 24 14s12-14 24-14 12 16 24 16 12-16 24-16 12 14 24 14 12-14 24-14 8 14 12 14v-10H36z" fill="${c[2]}"/><circle cx="80" cy="54" r="7" fill="${c[1]}"/><circle cx="110" cy="50" r="7" fill="${c[1]}"/><circle cx="140" cy="54" r="7" fill="${c[1]}"/></svg>`;
+
+const cfg={fee:500,adv:.3,lead:2,ahead:90,open:9,close:19,api:false,sitekey:""};
+function render(){
+$("cakes").innerHTML=cakes.map(k=>`<button type="button" class="cake" data-id="${esc(k.id)}" aria-pressed="false">${art(k.c.map(x=>/^#[0-9a-f]{3,8}$/i.test(x)?x:"#ccc"))}<h3>${esc(k.n)}</h3><p>${esc(k.d)}</p><div class="pr">${fmt(k.p)} / kg</div></button>`).join("");
+$("cake").innerHTML=cakes.map(k=>`<option value="${esc(k.id)}">${esc(k.n)} — ${fmt(k.p)}/kg</option>`).join("");
+$("time").innerHTML=Array.from({length:cfg.close-cfg.open+1},(_,i)=>`<option>${pad(cfg.open+i)}:00</option>`).join("");
+const minD=new Date();minD.setDate(minD.getDate()+cfg.lead);
+const maxD=new Date();maxD.setDate(maxD.getDate()+cfg.ahead);
+$("date").min=ymd(minD);$("date").max=ymd(maxD);
+}
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const human=s=>{if(!s)return"—";const [y,m,d]=s.split("-");return`${d}.${m}.${y}.`};
+
+const cur=()=>cakes.find(k=>k.id===$("cake").value)||cakes[0];
+const ship=()=>$("d-ship").checked;
+const total=()=>Math.ceil(cur().p*+$("kg").value)+(ship()?cfg.fee:0);
+
+function sync(){
+ const k=cur(),kg=+$("kg").value;
+ document.querySelectorAll(".cake").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===k.id));
+ $("kgv").textContent=String(kg).replace(".",",");
+ $("kgh").textContent=`Oko ${Math.round(kg*8)}–${Math.round(kg*10)} parčića`;
+ $("tc").textContent=$("text").value.length;
+ $("addr-w").hidden=!ship();
+ $("s-cake").textContent=k.n;
+ $("s-kg").textContent=String(kg).replace(".",",")+" kg";
+ $("s-date").textContent=$("date").value?human($("date").value)+" u "+$("time").value:"—";
+ $("s-text").textContent=$("text").value.trim()||"—";
+ $("s-del").textContent=ship()?"Dostava":"Lično";
+ $("s-tot").textContent=fmt(total());
+ $("s-adv").textContent=fmt(Math.ceil(total()*cfg.adv/10)*10);
+}
+
+$("cakes").addEventListener("click",e=>{const b=e.target.closest(".cake");if(!b)return;$("cake").value=b.dataset.id;sync();$("poruci").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+$("f").addEventListener("input",sync);$("f").addEventListener("change",sync);
+
+$("photo").addEventListener("change",()=>{
+ const f=$("photo").files[0],img=$("prev");$("e-photo").textContent="";
+ if(!f){img.style.display="none";return}
+ if(!/^image\//.test(f.type)||f.size>5*1024*1024){$("e-photo").textContent="Slika mora biti JPG ili PNG do 5 MB.";$("photo").value="";img.style.display="none";return}
+ img.src=URL.createObjectURL(f);img.style.display="block";
+});
+
+const setErr=(id,m)=>{$("e-"+id).textContent=m;return !m};
+function validate(){
+ let ok=true;
+ const d=$("date").value;
+ ok&=setErr("date",!d?"Izaberite datum.":(d<$("date").min||d>$("date").max)?"Najkraći rok je 48 sati, najduži 90 dana.":"");
+ ok&=setErr("name",$("name").value.trim().length<2?"Unesite ime.":"");
+ const ph=$("phone").value.replace(/[\s\-\/()]/g,"");
+ ok&=setErr("phone",/^(\+381|0)6\d{7,8}$/.test(ph)?"":"Unesite mobilni broj, npr. 064 123 4567.");
+ ok&=setErr("addr",ship()&&$("addr").value.trim().length<5?"Unesite adresu dostave.":"");
+ return !!ok;
+}
+
+let last="",busy=false;
+function showResult(no,msg){
+ last=msg;$("rno").textContent=no;$("rmsg").textContent=msg;
+ $("f").hidden=true;$("res").classList.add("on");$("res").scrollIntoView({block:"start"});
+}
+function demoMessage(no){
+ const k=cur();
+ return [
+  `Nova porudžbina ${no}`,
+  `Torta: ${k.n}, ${String($("kg").value).replace(".",",")} kg`,
+  `Datum: ${human($("date").value)} u ${$("time").value}`,
+  `Natpis: ${$("text").value.trim()||"bez natpisa"}`,
+  `Slika primera: ${$("photo").files[0]?"priložena":"nema"}`,
+  `Preuzimanje: ${ship()?"dostava, "+$("addr").value.trim():"lično u radnji"}`,
+  `Kupac: ${$("name").value.trim()}, ${$("phone").value.trim()}`,
+  $("note").value.trim()?`Napomena: ${$("note").value.trim()}`:"",
+  `Ukupno: ${fmt(total())}, avans ${$("s-adv").textContent}`,
+  `Status: čeka avans`
+ ].filter(Boolean).join("\n");
+}
+async function send(){
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+ try{
+  const r=await fetch("/api/order",{method:"POST",body:new FormData($("f")),signal:ctl.signal});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.ok)return showResult(j.no,j.message);
+  if(r.status===422&&j.errors){for(const[k,m]of Object.entries(j.errors)){const e=$("e-"+k);(e||$("e-form")).textContent=m}return}
+  $("e-form").textContent=j.error||"Greška na serveru. Pokušajte ponovo ili nas pozovite.";
+ }catch{$("e-form").textContent="Nema veze sa serverom. Proverite internet i pokušajte ponovo."}
+ finally{clearTimeout(tm);if(window.turnstile&&cfg.sitekey)turnstile.reset("#ts")}
+}
+$("f").addEventListener("submit",async e=>{
+ e.preventDefault();if(busy)return;
+ $("e-form").textContent="";
+ if(!validate()){const f=document.querySelector("form .err:not(:empty)");f&&f.previousElementSibling?.focus();return}
+ if(!cfg.api){const no="MR-"+Date.now().toString().slice(-6);return showResult(no,demoMessage(no))}
+ busy=true;$("send").disabled=true;$("send").textContent="Šaljem…";
+ await send();
+ busy=false;$("send").disabled=false;$("send").textContent="Pošalji porudžbinu";
+});
+
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(last);$("copy").textContent="Kopirano"}catch{$("copy").textContent="Kopiranje nije dozvoljeno"}setTimeout(()=>$("copy").textContent="Kopiraj poruku",1600)});
+$("again").addEventListener("click",()=>{$("f").reset();$("prev").style.display="none";document.querySelectorAll(".err").forEach(x=>x.textContent="");$("res").classList.remove("on");$("f").hidden=false;sync();$("f").scrollIntoView({block:"start"})});
+
+render();sync();
+(async()=>{
+ try{
+  const r=await fetch("/api/config",{headers:{Accept:"application/json"}});
+  if(!r.ok||!(r.headers.get("content-type")||"").includes("json"))return;
+  const c=await r.json();if(!Array.isArray(c.cakes)||!c.cakes.length)return;
+  const sel=$("cake").value;
+  cakes=c.cakes;Object.assign(cfg,{api:true,sitekey:c.sitekey||"",fee:c.deliveryFee,adv:c.advanceRatio,lead:c.minLeadDays,ahead:c.maxDaysAhead,open:c.openHour,close:c.closeHour});
+  $("fee").textContent=cfg.fee;
+  render();if(cakes.some(k=>k.id===sel))$("cake").value=sel;sync();
+  document.querySelectorAll(".demo").forEach(x=>x.remove());
+  if(cfg.sitekey){const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit";sc.async=true;window.tsReady=()=>turnstile.render("#ts",{sitekey:cfg.sitekey,language:"sr"});document.head.appendChild(sc)}
+ }catch{}
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cake,#date,#time,#kg,#text,#addr,#name,#phone,#note,#d-pick,#d-ship').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

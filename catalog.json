@@ -1,0 +1,8 @@
+[
+  {"id": "malina", "n": "Čokolada i malina", "d": "Tamni biskvit, ganaš, sveže maline", "p": 3600, "c": ["#5b2a1f", "#e2335f", "#fbeee8"]},
+  {"id": "pistac", "n": "Pistać", "d": "Svetli biskvit, krem od pistaća, višnja", "p": 4200, "c": ["#c9b48a", "#9cc26a", "#fbeee8"]},
+  {"id": "medovik", "n": "Medovik", "d": "Tanke medene kore, krem od pavlake", "p": 3200, "c": ["#b9773a", "#f1d3a2", "#fbeee8"]},
+  {"id": "redvelvet", "n": "Red velvet", "d": "Kakao biskvit, krem sir, vanila", "p": 3800, "c": ["#a3192f", "#fbeee8", "#fbeee8"]},
+  {"id": "plazma", "n": "Plazma torta", "d": "Plazma keks, lešnik, mlečna čokolada", "p": 3000, "c": ["#8a5a3c", "#e6c79c", "#4a231b"]},
+  {"id": "vegan", "n": "Veganska kokos", "d": "Bez jaja i mleka, kokos, mango", "p": 4000, "c": ["#f2e6d0", "#ffb347", "#fbeee8"]}
+]
