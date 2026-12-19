@@ -43,6 +43,13 @@ sudo ln -s /etc/nginx/sites-available/mrvica /etc/nginx/sites-enabled/
 sudo certbot --nginx -d torte.example.rs && sudo nginx -t && sudo systemctl reload nginx
 ```
 
+## Order status endpoint
+No admin panel; instead a read-only endpoint for the owner's own tooling. Set `STATUS_TOKEN` in `.env` (empty = disabled, returns 404):
+```bash
+curl -H "Authorization: Bearer $STATUS_TOKEN" https://torte.example.rs/api/orders/MR-261220-AB12/status
+```
+Returns `no, status, total, advance, created_at, notified` only (no customer data). Constant-time token check, 30 req/min per IP.
+
 ## Notifications
 - **Telegram**: create a bot with @BotFather, add it to the owner's chat, set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Reference photos are attached.
 - **Viber**: create a bot (Viber Partner / Bot API), the owner subscribes to it, set `VIBER_AUTH_TOKEN` and `VIBER_RECEIVER_ID`. Viber accepts images only by public URL, so the message notes that a photo is stored in `data/uploads/`.

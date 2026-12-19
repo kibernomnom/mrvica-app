@@ -2,6 +2,7 @@ import asyncio
 import io
 import json
 import logging
+import hmac
 import math
 import re
 import secrets
@@ -45,6 +46,7 @@ async def lifespan(app: FastAPI):
     app.state.http = httpx.AsyncClient(timeout=s.http_timeout_s)
     app.state.store = OrderStore(s.data_dir / "orders.db")
     app.state.limiter = SlidingWindowLimiter(s.rate_limit_count, s.rate_limit_window_s)
+    app.state.status_limiter = SlidingWindowLimiter(30, 60)
     (s.data_dir / "uploads").mkdir(parents=True, exist_ok=True)
     await app.state.store.open()
     log.info("Started with %d cakes in catalog", len(app.state.catalog))
@@ -247,6 +249,36 @@ async def create_order(
         log.error("Order %s saved but notification failed", no)
 
     return {"ok": True, "no": no, "total": total, "advance": advance, "message": message}
+
+
+ORDER_NO_RE = re.compile(r"MR-\d{6}-[0-9A-F]{4}")
+
+
+def _bearer(request: Request) -> str:
+    auth = request.headers.get("authorization", "")
+    scheme, _, token = auth.partition(" ")
+    return token.strip() if scheme.lower() == "bearer" else ""
+
+
+@app.get("/api/orders/{no}/status")
+async def order_status(no: str, request: Request):
+    """Read-only order status for the owner's tooling. No admin UI; guarded by a static bearer token."""
+    st = request.app.state
+    if not s.status_token:
+        return JSONResponse({"error": "Not found."}, status_code=404)
+
+    ip = request.client.host if request.client else "unknown"
+    allowed, retry = st.status_limiter.hit(ip)
+    if not allowed:
+        return JSONResponse({"error": "Too many requests."}, status_code=429, headers={"Retry-After": str(retry)})
+
+    if not hmac.compare_digest(_bearer(request).encode(), s.status_token.encode()):
+        return JSONResponse({"error": "Unauthorized."}, status_code=401, headers={"WWW-Authenticate": "Bearer"})
+
+    row = await st.store.get_status(no) if ORDER_NO_RE.fullmatch(no) else None
+    if not row:
+        return JSONResponse({"error": "Not found."}, status_code=404)
+    return JSONResponse(row, headers={"Cache-Control": "no-store"})
 
 
 @app.get("/healthz")

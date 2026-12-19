@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     viber_auth_token: str = ""
     viber_receiver_id: str = ""
 
+    # Secret for GET /api/orders/{no}/status (Bearer). Empty disables the endpoint (404).
+    status_token: str = ""
+
     data_dir: Path = BASE_DIR / "data"
     catalog_path: Path = BASE_DIR / "catalog.json"
     static_dir: Path = BASE_DIR / "static"

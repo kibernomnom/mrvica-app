@@ -107,3 +107,40 @@ def test_body_limit(client):
     big = b"x" * (7 * 1024 * 1024)
     r = client.post("/api/order", data=form(), files={"photo": ("a.jpg", big, "image/jpeg")})
     assert r.status_code == 413
+
+
+def _place(client) -> str:
+    return client.post("/api/order", data=form()).json()["no"]
+
+
+def test_status_disabled_without_token(client):
+    no = _place(client)
+    assert client.get(f"/api/orders/{no}/status").status_code == 404
+
+
+def test_status_auth_and_payload(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "status_token", "s3cret-token")
+    no = _place(client)
+    url = f"/api/orders/{no}/status"
+    assert client.get(url).status_code == 401
+    assert client.get(url, headers={"Authorization": "Bearer wrong"}).status_code == 401
+    assert client.get(url, headers={"Authorization": "Basic s3cret-token"}).status_code == 401
+    r = client.get(url, headers={"Authorization": "Bearer s3cret-token"})
+    j = r.json()
+    assert r.status_code == 200 and r.headers["cache-control"] == "no-store"
+    assert j["no"] == no and j["status"] == "awaiting_advance" and j["notified"] is True
+    assert j["total"] == 8400 and j["advance"] == 2520
+    assert "phone" not in j and "name" not in j  # no PII
+
+
+def test_status_unknown_and_malformed(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "status_token", "s3cret-token")
+    h = {"Authorization": "Bearer s3cret-token"}
+    assert client.get("/api/orders/MR-000000-0000/status", headers=h).status_code == 404
+    assert client.get("/api/orders/%27%20OR%201=1--/status", headers=h).status_code == 404
+
+
+def test_status_rate_limited(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "status_token", "s3cret-token")
+    codes = [client.get("/api/orders/MR-000000-0000/status").status_code for _ in range(32)]
+    assert codes[:30] == [401] * 30 and codes[30] == 429

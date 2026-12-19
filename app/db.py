@@ -51,3 +51,15 @@ class OrderStore:
         assert self._db
         await self._db.execute("UPDATE orders SET notified=? WHERE no=?", (1 if ok else 0, no))
         await self._db.commit()
+
+    async def get_status(self, no: str) -> dict | None:
+        """Non-PII order summary for the status endpoint."""
+        assert self._db
+        async with self._db.execute(
+            "SELECT no, status, total, advance, created_at, notified FROM orders WHERE no=?", (no,)
+        ) as cur:
+            row = await cur.fetchone()
+        if not row:
+            return None
+        return {"no": row[0], "status": row[1], "total": row[2], "advance": row[3],
+                "created_at": row[4], "notified": bool(row[5])}
