@@ -51,6 +51,16 @@ curl -H "Authorization: Bearer $STATUS_TOKEN" https://torte.example.rs/api/order
 ```
 Returns `no, status, total, advance, created_at, notified` only (no customer data). Constant-time token check, 30 req/min per IP.
 
+## Backups
+`scripts/backup_db.py` takes a consistent online snapshot of `data/orders.db` (SQLite backup API, safe with WAL and a running app), verifies it with `PRAGMA integrity_check`, gzips it to `data/backups/orders-YYYYmmdd-HHMMSS.db.gz` (mode 600) and keeps the newest 14.
+```bash
+.venv/bin/python scripts/backup_db.py --keep 14
+# daily via systemd (03:30): copy deploy/mrvica-backup.{service,timer} to /etc/systemd/system/ (adjust paths), then
+sudo systemctl enable --now mrvica-backup.timer
+# or cron: 30 3 * * * cd /opt/mrvica && .venv/bin/python scripts/backup_db.py
+```
+Restore: stop the app, `gunzip -c data/backups/<file>.db.gz > data/orders.db`, remove stale `orders.db-wal`/`-shm`, start the app. Copy `data/backups/` off the server too (rsync/rclone); uploads in `data/uploads/` are not included.
+
 ## Notifications
 - **Telegram**: create a bot with @BotFather, add it to the owner's chat, set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Reference photos are attached.
 - **Viber**: create a bot (Viber Partner / Bot API), the owner subscribes to it, set `VIBER_AUTH_TOKEN` and `VIBER_RECEIVER_ID`. Viber accepts images only by public URL, so the message notes that a photo is stored in `data/uploads/`.

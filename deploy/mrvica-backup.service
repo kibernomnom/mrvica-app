@@ -1,0 +1,7 @@
+[Unit]
+Description=Mrvica SQLite backup
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/mrvica
+ExecStart=/opt/mrvica/.venv/bin/python scripts/backup_db.py --keep 14
