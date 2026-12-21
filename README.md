@@ -89,7 +89,7 @@ Dockerfile, docker-compose.yml, .env.example
 - Secrets live in `.env` (not committed); `.env.example` documents every setting.
 
 **Data safety**
-- Daily backups use SQLite's online backup API (safe with WAL and a running app), are verified with `PRAGMA integrity_check`, written with mode `600`, and rotated.
+- Daily backups use SQLite's online backup API (safe with WAL and a running app), are verified with `PRAGMA integrity_check`, written with mode `600`, and rotated. The archive also includes `data/uploads/`.
 
 ## Getting Started
 
@@ -144,7 +144,7 @@ Returns `no, status, total, advance, created_at, notified` only.
 sudo systemctl enable --now mrvica-backup.timer   # daily at 03:30; see deploy/
 ```
 
-Snapshots land in `data/backups/` as `orders-YYYYmmdd-HHMMSS.db.gz`. To restore: stop the app, `gunzip -c data/backups/<file>.db.gz > data/orders.db`, remove stale `orders.db-wal` / `-shm`, start the app. Copy backups off the server as well; uploaded photos in `data/uploads/` are not included.
+Each run writes one `data/backups/orders-YYYYmmdd-HHMMSS.tar.gz` containing the SQLite snapshot (`orders.db`) and the whole `uploads/` folder (reference photos); the newest 14 archives are kept. To restore: stop the app, remove the stale `data/orders.db-wal` / `-shm`, run `tar -xzf data/backups/<file>.tar.gz -C data/`, start the app. Copy backups off the server as well. Archives from older versions (`orders-*.db.gz`, database only) are not rotated automatically; delete them by hand.
 
 ## Testing
 
@@ -153,7 +153,7 @@ pip install -r requirements.txt
 pytest -q
 ```
 
-The suite (26 tests) covers the order API (validation, server-side pricing, honeypot, rate limiting, image validation, body limit, status endpoint auth and rate limiting), the backup script (WAL-consistent snapshots, retention, CLI errors) and the SR/EN dictionary consistency. Tests use a temporary data directory and do not touch external services.
+The suite (26 tests) covers the order API (validation, server-side pricing, honeypot, rate limiting, image validation, body limit, status endpoint auth and rate limiting), the backup script (WAL-consistent snapshots, uploads included, retention, CLI errors) and the SR/EN dictionary consistency. Tests use a temporary data directory and do not touch external services.
 
 ## Limitations
 

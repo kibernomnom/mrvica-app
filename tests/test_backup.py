@@ -1,5 +1,5 @@
-import gzip
 import sqlite3
+import tarfile
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -19,18 +19,48 @@ def db(tmp_path):
     c.close()
 
 
-def _restore(gz, tmp_path):
-    out = tmp_path / "restored.db"
-    out.write_bytes(gzip.decompress(gz.read_bytes()))
-    return sqlite3.connect(out)
+@pytest.fixture()
+def uploads(tmp_path):
+    d = tmp_path / "uploads"
+    d.mkdir()
+    (d / "MR-1.jpg").write_bytes(b"jpeg-bytes")
+    (d / "sub").mkdir()
+    (d / "sub" / "MR-2.jpg").write_bytes(b"more")
+    return d
 
 
-def test_backup_contains_wal_data(db, tmp_path):
-    out = bk.make_backup(db, tmp_path / "bk")
-    assert out.name.startswith("orders-") and out.name.endswith(".db.gz")
-    assert _restore(out, tmp_path).execute("SELECT no FROM orders").fetchall() == [("MR-1",)]
+def _restore(archive, tmp_path):
+    out = tmp_path / "restored"
+    with tarfile.open(archive) as tar:
+        tar.extractall(out, filter="data")
+    return sqlite3.connect(out / "orders.db"), out
+
+
+def test_backup_contains_wal_data_and_uploads(db, uploads, tmp_path):
+    out = bk.make_backup(db, tmp_path / "bk", uploads)
+    assert out.name.startswith("orders-") and out.name.endswith(".tar.gz")
+    conn, root = _restore(out, tmp_path)
+    assert conn.execute("SELECT no FROM orders").fetchall() == [("MR-1",)]
+    assert (root / "uploads" / "MR-1.jpg").read_bytes() == b"jpeg-bytes"
+    assert (root / "uploads" / "sub" / "MR-2.jpg").read_bytes() == b"more"
     assert oct(out.stat().st_mode)[-3:] == "600"
     assert [p.name for p in (tmp_path / "bk").iterdir()] == [out.name]  # no temp leftovers
+
+
+def test_missing_uploads_dir_still_backs_up_db(db, tmp_path):
+    out = bk.make_backup(db, tmp_path / "bk", tmp_path / "no-uploads")
+    conn, root = _restore(out, tmp_path)
+    assert conn.execute("SELECT count(*) FROM orders").fetchone() == (1,)
+    assert not (root / "uploads").exists()
+
+
+def test_symlinks_in_uploads_are_not_followed(db, uploads, tmp_path):
+    secret = tmp_path / "secret.txt"
+    secret.write_text("x")
+    (uploads / "link.jpg").symlink_to(secret)
+    out = bk.make_backup(db, tmp_path / "bk", uploads)
+    with tarfile.open(out) as tar:
+        assert "uploads/link.jpg" not in tar.getnames()
 
 
 def test_missing_db_fails_cleanly(tmp_path):
@@ -44,12 +74,13 @@ def test_retention_keeps_newest(db, tmp_path):
         bk.make_backup(db, dest, now=base + timedelta(days=i))
     removed = bk.prune(dest, keep=2)
     left = sorted(p.name for p in dest.iterdir())
-    assert len(removed) == 3 and left == ["orders-20260104-000000.db.gz", "orders-20260105-000000.db.gz"]
+    assert len(removed) == 3 and left == ["orders-20260104-000000.tar.gz", "orders-20260105-000000.tar.gz"]
 
 
-def test_cli_ok(db, tmp_path):
-    assert bk.main(["--db", str(db), "--dest", str(tmp_path / "bk"), "--keep", "3"]) == 0
-    assert len(list((tmp_path / "bk").glob("*.db.gz"))) == 1
+def test_cli_ok(db, uploads, tmp_path):
+    args = ["--db", str(db), "--uploads", str(uploads), "--dest", str(tmp_path / "bk"), "--keep", "3"]
+    assert bk.main(args) == 0
+    assert len(list((tmp_path / "bk").glob("*.tar.gz"))) == 1
 
 
 def test_cli_rejects_bad_keep(db, tmp_path):
