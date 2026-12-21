@@ -15,9 +15,9 @@ The business model is built into the design: an order is binding only after the 
 
 ## Screenshots
 
-| Landing & catalog | Order form | Owner notification |
-|---|---|---|
-| ![Landing page](docs/screenshots/landing.png) | ![Order form](docs/screenshots/order-form.png) | ![Telegram message](docs/screenshots/telegram.png) |
+| Landing & catalog | Order form |
+|---|---|
+| ![Landing page](docs/screenshots/landing.png) | ![Order form](docs/screenshots/order-form.png) |
 
 ## Architecture
 
@@ -153,7 +153,7 @@ pip install -r requirements.txt
 pytest -q
 ```
 
-The suite (26 tests) covers the order API (validation, server-side pricing, honeypot, rate limiting, image validation, body limit, status endpoint auth and rate limiting), the backup script (WAL-consistent snapshots, uploads included, retention, CLI errors) and the SR/EN dictionary consistency. Tests use a temporary data directory and do not touch external services.
+The suite (31 tests) covers the order API (validation, server-side pricing, honeypot, rate limiting, image validation, body limit, status endpoint auth and rate limiting), the backup script (WAL-consistent snapshots, uploads included, retention, CLI errors) and the SR/EN dictionary consistency. Tests use a temporary data directory and do not touch external services.
 
 ## Limitations
 
