@@ -68,3 +68,14 @@ def test_index_has_no_inline_script_or_handlers():
 def test_app_js_is_served(client):  # noqa: F811
     r = client.get("/static/app.js")
     assert r.status_code == 200 and "javascript" in r.headers["content-type"]
+
+
+def test_fonts_are_self_hosted():
+    assert "fonts.googleapis.com" not in HTML and "fonts.gstatic.com" not in HTML
+    files = re.findall(r"url\(/static/fonts/([\w.-]+)\)", HTML)
+    assert files and all((STATIC / "fonts" / f).is_file() for f in files)
+    assert HTML.count("font-display:swap") == len(files)
+    csp = next(
+        line for line in (STATIC.parent / "deploy" / "nginx.conf").read_text().splitlines() if "Content-Security-Policy" in line
+    )
+    assert "font-src 'self';" in csp and "gstatic" not in csp and "googleapis" not in csp
